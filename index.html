@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Shop - Violet Theme</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+            min-height: 100vh;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="text-gray-800 font-sans antialiased">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-violet-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl font-black tracking-tight text-violet-700">TECH<span class="text-purple-500">VIOLET</span></span>
+            </div>
+            
+            <!-- Desktop Search -->
+            <div class="flex-1 max-w-md mx-8 hidden md:block">
+                <input type="text" id="search-input" placeholder="Search tech..." 
+                    class="w-full px-4 py-2 rounded-xl border border-violet-200 focus:outline-none focus:ring-2 focus:ring-violet-500 bg-violet-50/50 transition-all duration-200 focus:bg-white">
+            </div>
+
+            <!-- Cart Button -->
+            <button id="cart-btn" class="flex items-center space-x-2 bg-violet-600 hover:bg-violet-700 active:scale-95 text-white px-4 py-2 rounded-xl transition-all duration-200 font-bold shadow-sm hover:shadow-md hover:shadow-violet-600/20 relative">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 11h14l1 12H4L5 11z"></path>
+                </svg>
+                <span>Cart</span>
+                <span id="cart-badge" class="absolute -top-2 -right-2 bg-purple-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full border-2 border-white hidden animate-pulse">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Promotional Banner -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        <div class="relative bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-700 rounded-3xl overflow-hidden shadow-xl shadow-violet-200/50">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
+            <div class="absolute -right-16 -top-16 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-violet-500/30 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 p-8 md:p-12 items-center">
+                <div class="space-y-4 text-center md:text-left">
+                    <span class="inline-block bg-white/20 text-white text-[10px] md:text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider backdrop-blur-sm">
+                        Limited Time Offer
+                    </span>
+                    <h1 class="text-3xl md:text-5xl font-black text-white leading-tight">
+                        Upgrade Your Setup.<br><span class="text-violet-200">Power Up Your Game.</span>
+                    </h1>
+                    <p class="text-xs md:text-sm text-violet-100 max-w-sm mx-auto md:mx-0">
+                        Get up to 20% off on premium graphics cards, next-gen processors, and top-tier peripherals. Ultimate performance awaits.
+                    </p>
+                    <div class="pt-2">
+                        <a href="#sale-heading-section" class="inline-block bg-white text-violet-700 hover:bg-violet-50 active:scale-95 font-bold px-6 py-3 rounded-xl shadow-md transition-all duration-200 hover:shadow-lg text-xs md:text-sm">
+                            Shop Clearance Now
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden md:flex justify-center relative">
+                    <div class="w-72 h-72 bg-gradient-to-tr from-violet-400 to-purple-300 rounded-2xl opacity-20 rotate-12 absolute animate-pulse"></div>
+                    <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500&auto=format&fit=crop&q=60" alt="Premium Tech Setup" 
+                        class="w-80 h-56 object-cover rounded-2xl shadow-2xl rotate-3 hover:rotate-0 transition-all duration-500 ease-out z-10 cursor-pointer">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hot Deals Section -->
+    <section id="sale-heading-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+        <div class="flex items-center space-x-3 mb-6 bg-white p-4 rounded-2xl border border-violet-100 shadow-sm w-max">
+            <span class="text-xl md:text-2xl font-black text-gray-900 tracking-tight flex items-center gap-2">
+                <span>🔥</span> HOT DEALS
+            </span>
+            <span class="bg-amber-500 text-white text-[10px] md:text-xs font-black px-2.5 py-1 rounded-lg uppercase tracking-wider animate-pulse shadow-sm shadow-amber-500/20">
+                This Week Only
+            </span>
+        </div>
+        <div id="sale-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Sale cards generated via JS -->
+        </div>
+    </section>
+
+    <!-- Main Content Catalog -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" id="products-heading-section">
+        
+        <!-- Mobile Search -->
+        <div class="mb-6 md:hidden">
+            <input type="text" id="search-input-mobile" placeholder="Search tech..." 
+                class="w-full px-4 py-2 rounded-xl border border-violet-200 focus:outline-none focus:ring-2 focus:ring-violet-500 bg-white">
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar: Filters & Categories -->
+            <aside class="w-full lg:w-64 flex-shrink-0 flex flex-col space-y-6">
+                <div class="bg-white p-5 rounded-2xl border border-violet-100 shadow-sm">
+                    <h2 class="font-bold text-gray-900 mb-4 flex items-center text-base">
+                        All Categories
+                    </h2>
+                    <div id="categories-list" class="flex flex-col space-y-1.5">
+                        <!-- Generated via JS -->
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-violet-100 shadow-sm">
+                    <h3 class="font-bold text-sm text-gray-900 mb-3">Sort By</h3>
+                    <select id="sort-select" class="w-full p-2.5 rounded-xl border border-violet-200 bg-violet-50/30 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 transition-all">
+                        <option value="popular">Popularity</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                    </select>
+                </div>
+            </aside>
+
+            <!-- Product Grid Panel -->
+            <section class="flex-1">
+                <div id="products-count" class="text-sm text-violet-700 font-medium mb-4">Products found: 0</div>
+                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <!-- Cards generated via JS -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Cart Sidebar Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex justify-end hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl p-6 transform translate-x-full transition-transform duration-300" id="cart-sidebar">
+            <div class="flex items-center justify-between pb-4 border-b border-violet-100">
+                <h2 class="text-xl font-black text-gray-900 flex items-center gap-2">
+                    Your Cart
+                </h2>
+                <button id="close-cart" class="text-gray-400 hover:text-violet-600 p-1 rounded-lg transition-colors active:scale-90">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div id="cart-items" class="flex-grow overflow-y-auto py-4 space-y-4">
+                <!-- Cart items generated via JS -->
+            </div>
+
+            <!-- Checkout Area -->
+            <div class="pt-4 border-t border-violet-100 bg-white">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-gray-500 font-medium">Total:</span>
+                    <span id="cart-total" class="text-2xl font-black text-gray-900">$0</span>
+                </div>
+                <button id="proceed-checkout-btn" class="w-full py-3.5 bg-violet-600 hover:bg-violet-700 active:scale-98 text-white rounded-xl font-bold transition-all duration-200 shadow-sm hover:shadow-md text-center">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div id="product-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 relative shadow-2xl max-h-[90vh] overflow-y-auto transform scale-95 opacity-0 transition-all duration-300" id="product-modal-card">
+            <button id="close-product-modal" class="absolute top-4 right-4 text-gray-400 hover:text-violet-600 p-1 active:scale-90">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div id="product-modal-content">
+                <!-- Product detail data generated via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Flow Modal Container -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div id="checkout-modal-card" class="bg-white rounded-3xl max-w-xl w-full p-6 md:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300">
+            
+            <!-- Close Button -->
+            <button id="close-checkout" class="absolute top-4 right-4 text-gray-400 hover:text-violet-600 p-1 active:scale-90">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <!-- Form State Content -->
+            <div id="checkout-form-state">
+                <h2 class="text-2xl font-black text-gray-900 tracking-tight mb-1">Checkout Details</h2>
+                <p class="text-xs text-gray-500 mb-6">Complete your order details below to finalize your safe purchase.</p>
+
+                <form id="checkout-form" class="space-y-4" onsubmit="handlePlaceOrder(event)">
+                    <!-- Contact Info -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Full Name *</label>
+                            <input type="text" required placeholder="John Doe" class="w-full px-4 py-2.5 rounded-xl border border-violet-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 bg-violet-50/20 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Email Address *</label>
+                            <input type="email" required placeholder="john@example.com" class="w-full px-4 py-2.5 rounded-xl border border-violet-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 bg-violet-50/20 transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Shipping Address -->
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Shipping Address *</label>
+                        <input type="text" required placeholder="123 Tech Avenue, New York, NY 10001" class="w-full px-4 py-2.5 rounded-xl border border-violet-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 bg-violet-50/20 transition-all">
+                    </div>
+
+                    <!-- Payment Information Mockup -->
+                    <div class="bg-violet-50/50 border border-violet-100 p-4 rounded-2xl space-y-3">
+                        <span class="text-xs font-bold text-violet-800 uppercase tracking-wider block">Payment Method (Secure Card Simulation)</span>
+                        <div>
+                            <input type="text" required placeholder="Card Number (4000 1234 5678 9010)" class="w-full px-4 py-2.5 rounded-xl border border-violet-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 bg-white transition-all">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <input type="text" required placeholder="MM/YY" class="w-full px-4 py-2.5 rounded-xl border border-violet-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 bg-white transition-all">
+                            <input type="password" required maxlength="3" placeholder="CVC" class="w-full px-4 py-2.5 rounded-xl border border-violet-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 bg-white transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Order Pricing Summary -->
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-100 mt-4">
+                        <span class="text-sm text-gray-600 font-medium">Total Amount to Pay:</span>
+                        <span id="checkout-total" class="text-xl font-black text-gray-900">$0</span>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <button type="button" id="cancel-checkout-btn" class="w-full sm:w-1/3 py-3 border border-violet-200 hover:bg-violet-50 text-violet-700 font-bold rounded-xl text-sm transition-colors active:scale-98 text-center">
+                            Cancel
+                        </button>
+                        <button type="submit" class="w-full sm:w-2/3 py-3 bg-violet-600 hover:bg-violet-700 text-white font-bold rounded-xl text-sm transition-all shadow-md hover:shadow-violet-600/20 active:scale-98 text-center">
+                            Place Order Now
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Success State Content (Hidden by default) -->
+            <div id="checkout-success-state" class="hidden flex flex-col items-center justify-center text-center py-6 space-y-4">
+                <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center shadow-inner animate-bounce">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-black text-gray-900 tracking-tight">Order Placed Successfully!</h2>
+                <p class="text-sm text-gray-600 max-w-sm">
+                    Thank you for your purchase! Your simulated order <span id="success-order-id" class="font-bold text-violet-600"></span> has been verified and registered.
+                </p>
+                <p class="text-xs text-gray-400">We've dispatched a copy of your transactional digital receipt to your mailbox.</p>
+                <button onclick="closeCheckoutModal()" class="mt-4 px-6 py-2.5 bg-violet-600 hover:bg-violet-700 text-white font-bold rounded-xl text-sm transition-all shadow-md active:scale-95">
+                    Continue Shopping
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        const hardwareImages = {
+            'ASUS GeForce RTX 4060': 'https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500&auto=format&fit=crop&q=60',
+            'MSI GeForce RTX 4070': 'https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500&auto=format&fit=crop&q=60',
+            'Sapphire Radeon RX 7800 XT': 'https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500&auto=format&fit=crop&q=60',
+            'Gigabyte GeForce RTX 4090': 'https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500&auto=format&fit=crop&q=60',
+            'Intel Core i5-13400': 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&auto=format&fit=crop&q=60',
+            'Intel Core i7-14700': 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&auto=format&fit=crop&q=60',
+            'AMD Ryzen 5 7600X': 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&auto=format&fit=crop&q=60',
+            'AMD Ryzen 7 7800X3D': 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&auto=format&fit=crop&q=60',
+            'Apple iPhone 15 Pro': 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=500&auto=format&fit=crop&q=60',
+            'Samsung Galaxy S24 Ultra': 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500&auto=format&fit=crop&q=60',
+            'Xiaomi 14 Ultra': 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&auto=format&fit=crop&q=60',
+            'Apple MacBook Air M3': 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&auto=format&fit=crop&q=60',
+            'ASUS ROG Zephyrus': 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&auto=format&fit=crop&q=60',
+            'Lenovo Legion Pro': 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&auto=format&fit=crop&q=60',
+            'HP Spectre x360': 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500&auto=format&fit=crop&q=60',
+            'Samsung Neo QLED 4K': 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=500&auto=format&fit=crop&q=60',
+            'LG OLED evo 4K': 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=500&auto=format&fit=crop&q=60',
+            'Sony BRAVIA OLED': 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=500&auto=format&fit=crop&q=60',
+            'Apple iPad Pro M4': 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500&auto=format&fit=crop&q=60',
+            'Samsung Galaxy Tab S9': 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500&auto=format&fit=crop&q=60'
+        };
+
+        const categories = [
+            { id: 'gpu', name: 'Graphics Cards' },
+            { id: 'cpu', name: 'Processors' },
+            { id: 'smartphone', name: 'Smartphones' },
+            { id: 'laptop', name: 'Laptops' },
+            { id: 'tv', name: 'TVs' },
+            { id: 'tablet', name: 'Tablets' }
+        ];
+
+        const products = [
+            { id: 1, category: 'gpu', brand: 'ASUS', name: 'ASUS GeForce RTX 4060', price: 299, oldPrice: 379, description: 'Reliable graphics card for Full HD gaming with ray tracing and DLSS 3 support.', rating: 4.7, reviewsCount: 42, badge: 'SALE' },
+            { id: 2, category: 'gpu', brand: 'MSI', name: 'MSI GeForce RTX 4070', price: 599, description: 'Perfect choice for 2K resolution. High-performance, advanced and quiet cooling.', rating: 4.9, reviewsCount: 29 },
+            { id: 3, category: 'gpu', brand: 'Sapphire', name: 'Sapphire Radeon RX 7800 XT', price: 499, description: 'Flagship RDNA 3 architecture, featuring 16GB of fast VRAM built for any modern game.', rating: 4.6, reviewsCount: 18 },
+            { id: 4, category: 'gpu', brand: 'Gigabyte', name: 'Gigabyte GeForce RTX 4090', price: 1599, description: 'The ultimate powerhouse for demanding workloads, uncompromised 4K gaming, and AI rendering.', rating: 5.0, reviewsCount: 11, badge: 'HOT' },
+            { id: 5, category: 'cpu', brand: 'Intel', name: 'Intel Core i5-13400', price: 185, oldPrice: 220, description: 'A highly balanced processor for multitasking and gaming: 10 cores and 16 compute threads.', rating: 4.5, reviewsCount: 56, badge: 'SALE' },
+            { id: 6, category: 'cpu', brand: 'Intel', name: 'Intel Core i7-14700', price: 399, description: 'High-performance 14th gen desktop processor tailored for core gamers and digital creators.', rating: 4.8, reviewsCount: 23, badge: 'NEW' },
+            { id: 7, category: 'cpu', brand: 'AMD', name: 'AMD Ryzen 5 7600X', price: 229, description: 'Cutting-edge AM5 platform desktop processor offering high core clocks and amazing energy efficiency.', rating: 4.6, reviewsCount: 37 },
+            { id: 8, category: 'cpu', brand: 'AMD', name: 'AMD Ryzen 7 7800X3D', price: 399, description: 'The world\'s premier gaming processor equipped with advanced AMD 3D V-Cache technology.', rating: 4.9, reviewsCount: 64, badge: 'BESTSELLER' },
+            { id: 9, category: 'smartphone', brand: 'Apple', name: 'Apple iPhone 15 Pro', price: 999, description: 'Premium aerospace-grade titanium design, blazing-fast A17 Pro chip, and a pro camera setup.', rating: 4.8, reviewsCount: 89, badge: 'HOT' },
+            { id: 10, category: 'smartphone', brand: 'Samsung', name: 'Samsung Galaxy S24 Ultra', price: 1299, description: 'Revolutionary Galaxy AI features, an industry-leading display, and an integrated S Pen stylus.', rating: 4.7, reviewsCount: 71, badge: 'BESTSELLER' },
+            { id: 11, category: 'smartphone', brand: 'Xiaomi', name: 'Xiaomi 14 Ultra', price: 999, description: 'Professional optics co-engineered with Leica. Features a massive 50 MP quad-camera array with a 1-inch main sensor.', rating: 4.6, reviewsCount: 34 },
+            { id: 12, category: 'laptop', brand: 'Apple', name: 'Apple MacBook Air M3', price: 1099, description: 'Strikingly thin design, completely silent fanless operation, gorgeous Retina display, and up to 18 hours of battery life.', rating: 4.9, reviewsCount: 45, badge: 'NEW' },
+            { id: 13, category: 'laptop', brand: 'ASUS', name: 'ASUS ROG Zephyrus', price: 1499, description: 'High-performance gaming laptop packed inside a sleek, premium, and lightweight aluminum chassis.', rating: 4.8, reviewsCount: 19 },
+            { id: 14, category: 'laptop', brand: 'Lenovo', name: 'Lenovo Legion Pro', price: 1399, description: 'Engineered for maximum competitive esports performance, supported by advanced Coldfront cooling layout.', rating: 4.7, reviewsCount: 26 },
+            { id: 15, category: 'laptop', brand: 'HP', name: 'HP Spectre x360', price: 1099, oldPrice: 1299, description: 'Premium 2-in-1 convertible laptop showcasing a vibrant and color-accurate OLED touchscreen.', rating: 4.8, reviewsCount: 14, badge: 'SALE' },
+            { id: 16, category: 'tv', brand: 'Samsung', name: 'Samsung Neo QLED 4K', price: 1199, description: 'Stunning visual clarity and hyper-realistic depth powered by state-of-the-art Quantum Mini LED backlighting.', rating: 4.6, reviewsCount: 31 },
+            { id: 17, category: 'tv', brand: 'LG', name: 'LG OLED evo 4K', price: 1499, description: 'Self-lit OLED pixels rendering infinite contrast ratio, deep blacks, flawless viewing angles, and native 120Hz.', rating: 4.9, reviewsCount: 52, badge: 'BESTSELLER' },
+            { id: 18, category: 'tv', brand: 'Sony', name: 'Sony BRAVIA OLED', price: 1799, description: 'Reference-grade picture processing with XR Cognitive Processor and acoustic surface audio mapping.', rating: 4.9, reviewsCount: 22 },
+            { id: 19, category: 'tablet', brand: 'Apple', name: 'Apple iPad Pro M4', price: 999, description: 'Impossibly thin design profile featuring the ultimate Tandem OLED display and extreme M4 processing power.', rating: 5.0, reviewsCount: 41, badge: 'NEW' },
+            { id: 20, category: 'tablet', brand: 'Samsung', name: 'Samsung Galaxy Tab S9', price: 699, oldPrice: 799, description: 'IP68 water and dust-resistant premium productivity tablet with a responsive Dynamic AMOLED 2X panel.', rating: 4.7, reviewsCount: 37, badge: 'SALE' }
+        ];
+
+        products.forEach(p => {
+            p.image = hardwareImages[p.name] || 'https://images.unsplash.com/photo-1555664424-778a1e5e1b48?w=500';
+        });
+
+        let cart = JSON.parse(localStorage.getItem('tech_shop_cart')) || [];
+        let currentCategory = 'all';
+        let currentSearch = '';
+        let currentSort = 'popular';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCategoryTabs();
+            renderSaleSection();
+            applyFiltersAndRender();
+            updateCartUI();
+            setupEventListeners();
+        });
+
+        function renderCategoryTabs() {
+            const container = document.getElementById('categories-list');
+            if (!container) return;
+
+            let html = `
+                <button class="category-btn text-left px-4 py-2.5 rounded-xl transition-all duration-200 font-medium text-sm active:scale-98 ${currentCategory === 'all' ? 'bg-violet-600 text-white shadow-sm shadow-violet-600/10' : 'bg-violet-50 hover:bg-violet-100/80 text-gray-700'}" data-cat="all">
+                    All Products
+                </button>
+            `;
+
+            categories.forEach(cat => {
+                const isActive = currentCategory === cat.id;
+                html += `
+                    <button class="category-btn text-left px-4 py-2.5 rounded-xl transition-all duration-200 font-medium text-sm active:scale-98 ${isActive ? 'bg-violet-600 text-white shadow-sm shadow-violet-600/10' : 'bg-violet-50 hover:bg-violet-100/80 text-gray-700'}" data-cat="${cat.id}">
+                        ${cat.name}
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+
+            container.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    currentCategory = e.currentTarget.getAttribute('data-cat');
+                    renderCategoryTabs();
+                    applyFiltersAndRender();
+                });
+            });
+        }
+
+        function renderSaleSection() {
+            const container = document.getElementById('sale-grid');
+            if (!container) return;
+
+            const saleItems = products.filter(p => p.badge === 'SALE');
+
+            container.innerHTML = saleItems.map(p => `
+                <div class="bg-white rounded-2xl border border-amber-100 shadow-sm hover:shadow-xl hover:shadow-amber-100/60 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col group relative">
+                    <span class="absolute top-3 left-3 z-10 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow-md tracking-wider uppercase pointer-events-none">
+                        SALE
+                    </span>
+                    <div class="relative bg-amber-50/10 pt-[65%] overflow-hidden cursor-pointer" onclick="openProductModal(${p.id})">
+                        <img src="${p.image}" alt="${p.name}" class="absolute inset-0 w-full h-full object-contain p-4 group-hover:scale-105 transition-all duration-300 ease-out">
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <span class="text-[10px] bg-amber-50 text-amber-700 px-2 py-0.5 rounded-md w-max font-bold uppercase tracking-wider mb-2">
+                            ${categories.find(c => c.id === p.category)?.name || 'Tech'}
+                        </span>
+                        <h3 class="font-bold text-gray-800 text-sm md:text-base line-clamp-2 h-11 mb-1 hover:text-amber-600 cursor-pointer transition-colors" onclick="openProductModal(${p.id})">
+                            ${p.name}
+                        </h3>
+                        <div class="flex items-center space-x-1 mb-3">
+                            <div class="flex text-amber-400 text-xs">${'★'.repeat(Math.round(p.rating))}${'☆'.repeat(5 - Math.round(p.rating))}</div>
+                            <span class="text-xs font-semibold text-gray-600">${p.rating}</span>
+                        </div>
+                        <p class="text-xs text-gray-500 line-clamp-2 mb-4 flex-grow">${p.description}</p>
+                        <div class="flex items-center justify-between pt-3 border-t border-amber-50">
+                            <div class="flex flex-col">
+                                <span class="text-xs text-gray-400 line-through font-medium">$${p.oldPrice.toLocaleString('en-US')}</span>
+                                <span class="text-base md:text-lg font-black text-red-500">$${p.price.toLocaleString('en-US')}</span>
+                            </div>
+                            <button class="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 active:scale-95 text-white rounded-xl text-xs font-bold transition-all duration-200 shadow-sm" onclick="addToCart(${p.id})">
+                                Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function applyFiltersAndRender() {
+            let filtered = [...products];
+
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(p => p.category === currentCategory);
+            }
+
+            if (currentSearch.trim() !== '') {
+                const query = currentSearch.toLowerCase().trim();
+                filtered = filtered.filter(p => p.name.toLowerCase().includes(query) || p.description.toLowerCase().includes(query));
+            }
+
+            if (currentSort === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (currentSort === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (currentSort === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            } else {
+                filtered.sort((a, b) => b.reviewsCount - a.reviewsCount);
+            }
+
+            renderProducts(filtered);
+        }
+
+        function renderProducts(items) {
+            const container = document.getElementById('products-grid');
+            const countEl = document.getElementById('products-count');
+
+            if (countEl) countEl.innerText = `Products found: ${items.length}`;
+            if (!container) return;
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full flex flex-col items-center justify-center py-12 text-gray-400 bg-white rounded-2xl border border-violet-100">
+                        <p class="text-base font-medium">No products found</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = items.map(p => {
+                let badgeHtml = '';
+                if (p.badge) {
+                    let bgClasses = 'from-violet-600 to-indigo-600 shadow-violet-600/20';
+                    if (p.badge === 'HOT') bgClasses = 'from-red-500 to-orange-500 shadow-red-500/30';
+                    if (p.badge === 'NEW') bgClasses = 'from-emerald-500 to-teal-500 shadow-emerald-500/30';
+                    if (p.badge === 'SALE') bgClasses = 'from-amber-500 to-orange-500 shadow-amber-500/30';
+                    if (p.badge === 'BESTSELLER') bgClasses = 'from-blue-500 to-indigo-600 shadow-blue-500/30';
+
+                    badgeHtml = `
+                        <span class="absolute top-3 left-3 z-10 bg-gradient-to-r ${bgClasses} text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow-md tracking-wider uppercase pointer-events-none">
+                            ${p.badge}
+                        </span>
+                    `;
+                }
+
+                const priceLayout = p.oldPrice 
+                    ? `<div class="flex flex-col">
+                           <span class="text-[11px] text-gray-400 line-through leading-none font-medium">$${p.oldPrice.toLocaleString('en-US')}</span>
+                           <span class="text-base md:text-lg font-black text-red-500 leading-tight">$${p.price.toLocaleString('en-US')}</span>
+                       </div>`
+                    : `<span class="text-base md:text-lg font-black text-gray-900">$${p.price.toLocaleString('en-US')}</span>`;
+
+                return `
+                    <div class="bg-white rounded-2xl border border-violet-100 shadow-sm hover:shadow-xl hover:shadow-violet-200/40 hover:-translate-y-1.5 transition-all duration-300 ease-out overflow-hidden flex flex-col group relative">
+                        <div class="relative bg-violet-50/20 pt-[65%] overflow-hidden cursor-pointer" onclick="openProductModal(${p.id})">
+                            ${badgeHtml}
+                            <img src="${p.image}" alt="${p.name}" class="absolute inset-0 w-full h-full object-contain p-4 group-hover:scale-105 transition-all duration-300 ease-out">
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <span class="text-[10px] bg-violet-50 text-violet-700 px-2 py-0.5 rounded-md w-max font-bold uppercase tracking-wider mb-2">
+                                ${categories.find(c => c.id === p.category)?.name || 'Tech'}
+                            </span>
+                            <h3 class="font-bold text-gray-800 text-sm md:text-base line-clamp-2 h-11 mb-1 hover:text-violet-600 cursor-pointer transition-colors" onclick="openProductModal(${p.id})">
+                                ${p.name}
+                            </h3>
+                            <div class="flex items-center space-x-1 mb-3">
+                                <div class="flex text-amber-400 text-xs">${'★'.repeat(Math.round(p.rating))}${'☆'.repeat(5 - Math.round(p.rating))}</div>
+                                <span class="text-xs font-semibold text-gray-600">${p.rating}</span>
+                                <span class="text-xs text-gray-400">(${p.reviewsCount})</span>
+                            </div>
+                            <p class="text-xs text-gray-500 line-clamp-2 mb-4 flex-grow">${p.description}</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-violet-50">
+                                ${priceLayout}
+                                <button class="px-4 py-2 bg-violet-600 hover:bg-violet-700 active:scale-95 hover:shadow-md hover:shadow-violet-600/20 text-white rounded-xl text-xs font-bold transition-all duration-200" onclick="addToCart(${p.id})">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Global Event Hooks
+        function setupEventListeners() {
+            const handleSearch = (e) => {
+                currentSearch = e.target.value;
+                document.getElementById('search-input').value = currentSearch;
+                document.getElementById('search-input-mobile').value = currentSearch;
+                applyFiltersAndRender();
+            };
+
+            document.getElementById('search-input').addEventListener('input', handleSearch);
+            document.getElementById('search-input-mobile').addEventListener('input', handleSearch);
+
+            document.getElementById('sort-select').addEventListener('change', (e) => {
+                currentSort = e.target.value;
+                applyFiltersAndRender();
+            });
+
+            const cartModal = document.getElementById('cart-modal');
+            const cartSidebar = document.getElementById('cart-sidebar');
+
+            const openCart = () => {
+                cartModal.classList.remove('hidden');
+                setTimeout(() => {
+                    cartModal.classList.remove('opacity-0');
+                    cartSidebar.classList.remove('translate-x-full');
+                }, 10);
+            };
+
+            document.getElementById('cart-btn').addEventListener('click', openCart);
+            document.getElementById('close-cart').addEventListener('click', closeCart);
+            cartModal.addEventListener('click', (e) => { if(e.target === cartModal) closeCart(); });
+
+            document.getElementById('close-product-modal').addEventListener('click', closeProductModal);
+            
+            // Checkout UI bindings
+            document.getElementById('proceed-checkout-btn').addEventListener('click', openCheckoutModal);
+            document.getElementById('close-checkout').addEventListener('click', closeCheckoutModal);
+            document.getElementById('cancel-checkout-btn').addEventListener('click', closeCheckoutModal);
+            
+            const chkModal = document.getElementById('checkout-modal');
+            chkModal.addEventListener('click', (e) => { if(e.target === chkModal) closeCheckoutModal(); });
+        }
+
+        function closeCart() {
+            const cartModal = document.getElementById('cart-modal');
+            const cartSidebar = document.getElementById('cart-sidebar');
+            if(!cartModal) return;
+            cartModal.classList.add('opacity-0');
+            cartSidebar.classList.add('translate-x-full');
+            setTimeout(() => cartModal.classList.add('hidden'), 300);
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            localStorage.setItem('tech_shop_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function updateQuantity(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+
+            localStorage.setItem('tech_shop_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('tech_shop_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            if (badge) {
+                badge.innerText = totalItems;
+                badge.classList.toggle('hidden', totalItems === 0);
+            }
+
+            if (totalEl) totalEl.innerText = `$${totalPrice.toLocaleString('en-US')}`;
+            if (!container) return;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-gray-400">
+                        <p class="text-sm">Your cart is empty</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between border-b border-violet-50 pb-3">
+                    <div class="flex items-center space-x-3 min-w-0 flex-grow">
+                        <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-contain bg-gray-50 p-1 rounded-xl border border-violet-100 flex-shrink-0">
+                        <div class="truncate flex-grow min-w-0">
+                            <h4 class="text-sm font-bold text-gray-800 truncate">${item.name}</h4>
+                            <span class="text-xs text-violet-600 font-bold">$${item.price.toLocaleString('en-US')}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-3">
+                        <div class="flex items-center border border-violet-100 rounded-xl bg-violet-50 overflow-hidden">
+                            <button class="px-2 py-1 hover:bg-violet-200 font-black text-violet-700 text-xs transition-colors active:scale-90" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span class="px-2 text-xs font-bold text-gray-800">${item.quantity}</span>
+                            <button class="px-2 py-1 hover:bg-violet-200 font-black text-violet-700 text-xs transition-colors active:scale-90" onclick="updateQuantity(${item.id}, 1)">+</button>
+                        </div>
+                        <button class="text-gray-400 hover:text-red-500 p-1 transition-colors active:scale-90" onclick="removeFromCart(${item.id})">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const modal = document.getElementById('product-modal');
+            const card = document.getElementById('product-modal-card');
+            const content = document.getElementById('product-modal-content');
+            if (!modal || !content || !card) return;
+
+            const modalPriceLayout = product.oldPrice 
+                ? `<div class="flex items-baseline space-x-2 mb-4">
+                       <span class="text-2xl font-black text-red-500">$${product.price.toLocaleString('en-US')}</span>
+                       <span class="text-sm text-gray-400 line-through font-medium">$${product.oldPrice.toLocaleString('en-US')}</span>
+                   </div>`
+                : `<div class="text-2xl font-black text-gray-900 mb-4">$${product.price.toLocaleString('en-US')}</div>`;
+
+            content.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                    <div class="bg-violet-50/40 p-4 rounded-2xl flex items-center justify-center border border-violet-100 max-h-[300px]">
+                        <img src="${product.image}" alt="${product.name}" class="max-h-full max-w-full object-contain rounded-lg">
+                    </div>
+                    <div class="flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs bg-violet-100 text-violet-800 font-bold px-2 py-1 rounded-md">
+                                ${categories.find(c => c.id === product.category)?.name || 'Tech'}
+                            </span>
+                            <h2 class="text-xl font-black text-gray-900 mt-3 mb-2">${product.name}</h2>
+                            <div class="flex items-center space-x-1 mb-3">
+                                <div class="flex text-amber-400 text-sm">${'★'.repeat(Math.round(product.rating))}${'☆'.repeat(5 - Math.round(product.rating))}</div>
+                                <span class="text-sm font-semibold text-gray-600">${product.rating}</span>
+                            </div>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-6">${product.description}</p>
+                        </div>
+                        <div>
+                            ${modalPriceLayout}
+                            <button class="w-full py-3.5 bg-violet-600 hover:bg-violet-700 active:scale-95 text-white rounded-xl font-bold transition-all duration-200 shadow-sm" 
+                                onclick="addToCart(${product.id}); closeProductModal();">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                card.classList.remove('scale-95', 'opacity-0');
+                card.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            const card = document.getElementById('product-modal-card');
+            if (!modal || !card) return;
+
+            card.classList.remove('scale-100', 'opacity-100');
+            card.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        // --- NEW CHECKOUT MODAL FLOW LOGIC ---
+        
+        function openCheckoutModal() {
+            if (cart.length === 0) return; // Ignore if cart empty
+            
+            closeCart(); // Hide the side-cart context
+            
+            const modal = document.getElementById('checkout-modal');
+            const card = document.getElementById('checkout-modal-card');
+            const totalEl = document.getElementById('checkout-total');
+            
+            // Reset layout states inside modal
+            document.getElementById('checkout-form-state').classList.remove('hidden');
+            document.getElementById('checkout-success-state').classList.add('hidden');
+            document.getElementById('checkout-form').reset();
+            
+            // Inject total price
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            if (totalEl) totalEl.innerText = `$${totalPrice.toLocaleString('en-US')}`;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                card.classList.remove('scale-95');
+                card.classList.add('scale-100');
+            }, 15);
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            const card = document.getElementById('checkout-modal-card');
+            if (!modal) return;
+            
+            modal.classList.add('opacity-0');
+            card.classList.remove('scale-100');
+            card.classList.add('scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function handlePlaceOrder(event) {
+            event.preventDefault(); // Lock browser page reload
+            
+            // Create a randomized mock order ID sequence 
+            const orderId = `TV-${Math.floor(10000 + Math.random() * 90000)}`;
+            document.getElementById('success-order-id').innerText = orderId;
+            
+            // Flush cart states completely
+            cart = [];
+            localStorage.removeItem('tech_shop_cart');
+            updateCartUI();
+            
+            // Pivot states inside layout safely
+            document.getElementById('checkout-form-state').classList.add('hidden');
+            document.getElementById('checkout-success-state').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
